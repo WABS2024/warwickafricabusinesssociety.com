@@ -84,13 +84,13 @@ const filterReports = async (category) => {
             href="${report.file}"
             data-title="${esc(report.title)}"
             >
-                <img src="${esc(images[report.category])}" alt="${esc(report.category)} Sector Report Cover"/>
+                <img src="${esc(images[report.category])}" alt="${esc(report.category)} Cover"/>
                 <span>Open report</span>
             </a>
 
             <div class="report-card-body">
                 <p class="report-meta">${esc(report.category)} / Issue ${esc(report.issue)}</p>
-                <h2>${esc(report.category)} Sector Report</h2>
+                <h2>${esc(report.title)}</h2>
                 <p>${esc(report.date)}</p>
                 <a class="download-report" href="${report.file}" download="${esc(report.title)}.pdf">
                     Download PDF <span aria-hidden="true">&darr;</span>
