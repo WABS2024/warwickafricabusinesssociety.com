@@ -2,6 +2,7 @@ let reportsCache = null;
 
 
 const images = {
+    "Market Digest": "assets/images/report-cover/digest.jpg",
     "Energy": "assets/images/report-cover/energy.jpg",
     "Finance": "assets/images/report-cover/finance2.jpg",
     "Technology": "assets/images/report-cover/tech.jpg",
@@ -50,12 +51,26 @@ const esc = (s) => {
     )
 }
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+
+// Handles both "19 October 2026" and "December 2024"
+const parseDate = (text) => {
+    const parts = text.split(' ');
+    const year = Number(parts.pop());
+    const month = MONTHS.indexOf(parts.pop());
+    const day = Number(parts.pop() ?? 1); // no day given, so use the 1st
+    return new Date(year, month, day);
+};
+
+
+
 const filterReports = async (category) => {
     const reports = await loadReports();
     document.querySelectorAll('[data-report]').forEach(b => {b.setAttribute('aria-selected', String(b.dataset.report === category))});
     // console.log(e.target.dataset.report);
 
-    const filtered = reports.filter(r => r.category === category);
+    const filtered = reports.filter(r => r.category === category).sort((a, b) => parseDate(b.date) - parseDate(a.date));
 
 
     if (!filtered.length) {
